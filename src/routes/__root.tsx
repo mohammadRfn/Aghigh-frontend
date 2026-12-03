@@ -1,3 +1,4 @@
-import { Outlet, createRootRoute } from '@tanstack/react-router';
+import { createRootRoute } from '@tanstack/react-router';
 
-export const Route = createRootRoute({ component: () => <Outlet /> });
+import { Shell } from '@/app/Shell';
+export const Route = createRootRoute({ component: Shell });

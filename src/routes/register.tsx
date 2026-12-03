@@ -1,6 +1,7 @@
-// SKELETON STUB: replace with the real screen (AGHIGH_WEB_PROMPT.md section 4). Keep the route path.
 import { createFileRoute } from '@tanstack/react-router';
 
-export const Route = createFileRoute('/register')({
-  component: () => <main>Register</main>,
-});
+import { Auth } from '@/features/auth/ui/Auth';
+export const Route = createFileRoute('/register')({ component: Screen });
+function Screen() {
+  return <Auth mode="register" />;
+}

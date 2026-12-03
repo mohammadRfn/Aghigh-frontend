@@ -1,6 +1,13 @@
-// SKELETON STUB: replace with the real screen (AGHIGH_WEB_PROMPT.md section 4). Keep the route path.
 import { createFileRoute } from '@tanstack/react-router';
 
+import { Auth } from '@/features/auth/ui/Auth';
+import { relativeRedirect } from '@/shared/lib/redirect';
 export const Route = createFileRoute('/login')({
-  component: () => <main>Login</main>,
+  validateSearch: (s: Record<string, unknown>) => ({
+    redirect: typeof s.redirect === 'string' ? relativeRedirect(s.redirect) : undefined,
+  }),
+  component: Screen,
 });
+function Screen() {
+  return <Auth mode="login" />;
+}

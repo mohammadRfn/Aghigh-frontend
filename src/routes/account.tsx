@@ -1,6 +1,13 @@
-// SKELETON STUB: replace with the real screen (AGHIGH_WEB_PROMPT.md section 4). Keep the route path.
 import { createFileRoute } from '@tanstack/react-router';
 
+import { guard } from '@/app/guards';
+import { Account } from '@/features/account/ui/Account';
 export const Route = createFileRoute('/account')({
-  component: () => <main>Account</main>,
+  beforeLoad: ({ location }) => {
+    guard(['customer', 'support_agent', 'admin'], location.href);
+  },
+  component: Screen,
 });
+function Screen() {
+  return <Account />;
+}
