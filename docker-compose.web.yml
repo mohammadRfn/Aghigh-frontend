@@ -1,0 +1,22 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000/api/v1}
+        VITE_API_ORIGIN: ${VITE_API_ORIGIN:-http://localhost:8000}
+        VITE_REVERB_APP_KEY: ${VITE_REVERB_APP_KEY:-}
+        VITE_REVERB_HOST: ${VITE_REVERB_HOST:-localhost}
+        VITE_REVERB_PORT: ${VITE_REVERB_PORT:-8000}
+        VITE_REVERB_SCHEME: ${VITE_REVERB_SCHEME:-http}
+        VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
+        VITE_GRAFANA_URL: ${VITE_GRAFANA_URL:-}
+        VITE_ORDER_MAX_ITEMS: ${VITE_ORDER_MAX_ITEMS:-20}
+        VITE_ORDER_MAX_QUANTITY: ${VITE_ORDER_MAX_QUANTITY:-10}
+        VITE_CURRENCY_DISPLAY: ${VITE_CURRENCY_DISPLAY:-minor}
+    environment:
+      SENTRY_ORIGIN: ${SENTRY_ORIGIN:-}
+      API_ORIGIN: ${VITE_API_ORIGIN:-http://localhost:8000}
+      WS_ORIGIN: ${WS_ORIGIN:-ws://localhost:8000}
+    ports:
+      - "5173:8080"

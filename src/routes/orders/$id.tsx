@@ -1,6 +1,13 @@
-// SKELETON STUB: replace with the real screen (AGHIGH_WEB_PROMPT.md section 4). Keep the route path.
 import { createFileRoute } from '@tanstack/react-router';
 
+import { guard } from '@/app/guards';
+import { OrderDetail } from '@/features/orders/ui/Orders';
 export const Route = createFileRoute('/orders/$id')({
-  component: () => <main>Order</main>,
+  beforeLoad: ({ location }) => {
+    guard(['customer'], location.href);
+  },
+  component: Screen,
 });
+function Screen() {
+  return <OrderDetail id={Route.useParams().id} />;
+}
