@@ -1,0 +1,241 @@
+/* UI polish layer: spacing, buttons, cards, sections. Loaded after index.css. */
+:root {
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1.25rem;
+  --space-4: 2rem;
+  --radius-sm: 12px;
+  --radius: 18px;
+}
+
+main {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+main > * + * {
+  margin-block-start: var(--space-3);
+}
+
+/* Buttons: one shape, one height, real gaps between neighbours */
+button,
+.rail a,
+.toolbar select {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 560;
+  transition:
+    border-color var(--speed),
+    background var(--speed),
+    transform var(--speed),
+    box-shadow var(--speed);
+}
+button:hover:not(:disabled),
+.rail a:hover {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--tint) 55%, var(--surface));
+}
+:is(div, p, form, footer, header, section, nav, span, dd):has(> button + button),
+:is(div, p, form, footer, header, section):has(> button + a),
+:is(div, p, form, footer, header, section):has(> a + button) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.primary,
+button.primary,
+.card footer button,
+.detail .buy,
+form > button:only-of-type:not(.ghost) {
+  background: var(--accent-solid, #8a3928);
+  color: #fff;
+  border: 0;
+  box-shadow: 0 6px 16px #8a392833;
+}
+.primary:hover,
+button.primary:hover:not(:disabled),
+.card footer button:hover:not(:disabled),
+.detail .buy:hover:not(:disabled) {
+  background: #74301f;
+  color: #fff;
+}
+:root[data-theme='dark'] .primary,
+:root[data-theme='dark'] .card footer button,
+:root[data-theme='dark'] .detail .buy {
+  background: #ffab85;
+  color: #2a140b;
+  box-shadow: none;
+}
+form > button {
+  justify-self: start;
+  min-width: 140px;
+}
+.auth form > button {
+  justify-self: stretch;
+}
+
+/* Inputs */
+input,
+textarea,
+select {
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--speed),
+    box-shadow var(--speed);
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
+  outline: none;
+}
+form {
+  gap: 1.15rem;
+}
+label {
+  gap: 0.45rem;
+  font-weight: 520;
+}
+
+/* Sections and headings */
+.section {
+  margin-block: var(--space-4);
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2) var(--space-3);
+  margin-block-end: var(--space-3);
+}
+.section-head h1 {
+  margin-block: 0.4rem 0;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.25;
+}
+.rail,
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
+.rail a,
+.rail button {
+  padding-inline: 1.15rem;
+}
+.rail [aria-current],
+.rail [aria-current='page'] {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.toolbar > label {
+  flex: 1 1 260px;
+}
+.toolbar > label input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Cards and grid */
+.grid {
+  gap: var(--space-3);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem;
+  border-radius: var(--radius);
+}
+.card > a {
+  display: block;
+}
+.card small {
+  margin-block-start: 1rem;
+  font-size: 0.82rem;
+}
+.card h2 {
+  margin-block: 0.3rem 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+.card footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--space-2);
+}
+.card footer b {
+  font-size: 1.05rem;
+}
+.card footer button {
+  width: 100%;
+}
+.panel,
+.empty {
+  border-radius: var(--radius);
+}
+.panel {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+.panel > * {
+  margin-block: 0;
+}
+.detail,
+.desk {
+  gap: var(--space-4);
+}
+.detail .panel h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+  line-height: 1.3;
+}
+.line {
+  padding: 1.1rem 1.25rem;
+  margin-block: var(--space-2);
+  border-radius: var(--radius);
+}
+
+/* Tables */
+th,
+td {
+  padding: 0.75rem 0.9rem;
+}
+
+/* Header and footer */
+.mast-inner nav {
+  display: flex;
+  gap: 1.25rem;
+}
+.site-foot {
+  margin-block-start: var(--space-4);
+  padding-block: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  main {
+    padding-block: 1.25rem 2rem;
+  }
+  .grid {
+    gap: var(--space-2);
+  }
+  .card {
+    padding: 0.55rem;
+  }
+  .card footer button {
+    min-height: 40px;
+    padding-inline: 0.6rem;
+  }
+  .section-head {
+    align-items: start;
+  }
+  :is(div, p, form, footer, header):has(> button + button) > button {
+    flex: 1 1 auto;
+  }
+}
