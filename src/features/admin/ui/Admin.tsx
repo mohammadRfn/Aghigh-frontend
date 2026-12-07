@@ -652,7 +652,8 @@ export function Inventory() {
   const found = useQuery({
     queryKey: ['inventory-search', q],
     queryFn: () => products({ q, sort: 'newest' }, null),
-    enabled: q.length >= 3 && q.length <= 100 && !z.uuid().safeParse(q).success,
+    enabled:
+      (q.length === 0 || (q.length >= 3 && q.length <= 100)) && !z.uuid().safeParse(q).success,
   });
   const stock = useQuery({
     queryKey: ['stock', id],
