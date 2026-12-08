@@ -81,18 +81,20 @@ export function Stepper({
   onChange,
   max,
   label,
+  disabled = false,
 }: {
   value: number;
   onChange: (v: number) => void;
   max: number;
   label: string;
+  disabled?: boolean;
 }) {
   const t = useText();
   return (
     <div role="group" className="rail" aria-label={label}>
       <Button
         aria-label={t('Decrease quantity')}
-        disabled={value <= 1}
+        disabled={disabled || value <= 1}
         onClick={() => {
           onChange(value - 1);
         }}
@@ -102,7 +104,7 @@ export function Stepper({
       <output>{value}</output>
       <Button
         aria-label={t('Increase quantity')}
-        disabled={value >= max}
+        disabled={disabled || value >= max}
         onClick={() => {
           onChange(value + 1);
         }}

@@ -93,6 +93,7 @@ function Cancel({ order }: { order: Order }) {
   return cancellable(order.status) || open ? (
     <>
       <button
+        className="danger sm"
         onClick={() => {
           set(true);
         }}
@@ -102,6 +103,7 @@ function Cancel({ order }: { order: Order }) {
       <Modal open={open} onOpen={set} title={t('Cancel this order?')}>
         <p>{order.id}</p>
         <button
+          className="danger"
           disabled={m.isPending || wait > 0}
           onClick={() => {
             m.mutate();
@@ -152,7 +154,7 @@ export function Orders() {
       {q.data?.pages
         .flatMap((p) => p.data)
         .map((o) => (
-          <article className="line" key={o.id}>
+          <article className="line order-row" key={o.id}>
             <Link to="/orders/$id" params={{ id: o.id }}>
               <b>{o.id.slice(-8)}</b> · {date(o.created_at)}
             </Link>

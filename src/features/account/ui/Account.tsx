@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 
 import { logout, useSession } from '@/features/auth';
 import { toggleLanguage, useText } from '@/shared/i18n';
-import {ThemeToggle} from '@/shared/ui/controls';
+import { ThemeToggle } from '@/shared/ui/controls';
 import { ErrorBox, useLimit } from '@/shared/ui/feedback';
 export function Account() {
   const t = useText(),
@@ -22,15 +22,19 @@ export function Account() {
       <p>
         {user?.role} · {user?.email_verified ? t('Verified') : t('Unverified')}
       </p>
-      <ThemeToggle/><button onClick={toggleLanguage}>{t('Switch language')}</button>
-      <button
-        disabled={m.isPending || !!wait}
-        onClick={() => {
-          m.mutate();
-        }}
-      >
-        {t('Sign out')}
-      </button>
+      <div className="stack">
+        <ThemeToggle />
+        <button onClick={toggleLanguage}>{t('Switch language')}</button>
+        <button
+          className="danger"
+          disabled={m.isPending || !!wait}
+          onClick={() => {
+            m.mutate();
+          }}
+        >
+          {t('Sign out')}
+        </button>
+      </div>
       <ErrorBox error={m.error} />
     </section>
   );
