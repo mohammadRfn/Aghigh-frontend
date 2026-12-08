@@ -10,7 +10,7 @@ import { ApiError } from '@/shared/api/http';
 import { env } from '@/shared/config/env';
 import { useText } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib/money';
-import { NumberTicker } from '@/shared/ui/controls';
+import { NumberTicker, Stepper } from '@/shared/ui/controls';
 import { Empty, ErrorBox, Loading, useLimit } from '@/shared/ui/feedback';
 import { toast } from '@/shared/ui/Toast';
 export function Bag({ checkout = false }: { checkout?: boolean }) {
@@ -131,7 +131,7 @@ export function Bag({ checkout = false }: { checkout?: boolean }) {
       {!lines.length ? (
         <Empty>
           <p>{t('Your bag is empty')}</p>
-          <Link to="/products" search={{ sort: 'newest' }}>
+          <Link className="primary" to="/products" search={{ sort: 'newest' }}>
             {t('Explore products')}
           </Link>
         </Empty>
@@ -139,7 +139,21 @@ export function Bag({ checkout = false }: { checkout?: boolean }) {
         <div className="detail">
           <div>
             {lines.map((l) => (
-              <motion.article layout className="line" key={l.product.id}>
+              <motion.article layout className="line cart-line" key={l.product.id}>
+                {l.product.primary_image ? (
+                  <img
+                    src={l.product.primary_image.url}
+                    alt=""
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.visibility = 'hidden';
+                    }}
+                  />
+                ) : (
+                  <span className="thumb" aria-hidden="true" />
+                )}
                 <div>
                   <h3>{l.product.name}</h3>
                   <small>
@@ -151,22 +165,18 @@ export function Bag({ checkout = false }: { checkout?: boolean }) {
                   </small>
                   {blocked.includes(l.product.id) && <p role="alert">{t('Insufficient stock')}</p>}
                 </div>
-                <input
-                  aria-label={t('Quantity') + ' ' + l.product.name}
-                  type="number"
-                  min={1}
-                  max={env.VITE_ORDER_MAX_QUANTITY}
+                <Stepper
+                  label={t('Quantity') + ' ' + l.product.name}
                   value={l.quantity}
+                  max={env.VITE_ORDER_MAX_QUANTITY}
                   disabled={submit.isPending}
-                  onChange={(e) => {
-                    const n = e.target.valueAsNumber;
-                    if (Number.isInteger(n) && n >= 1 && n <= env.VITE_ORDER_MAX_QUANTITY) {
-                      saveCart(lines.map((x) => (x === l ? { ...l, quantity: n } : x)));
-                      setBlocked((b) => b.filter((id) => id !== l.product.id));
-                    }
+                  onChange={(n) => {
+                    saveCart(lines.map((x) => (x === l ? { ...l, quantity: n } : x)));
+                    setBlocked((b) => b.filter((id) => id !== l.product.id));
                   }}
                 />
                 <button
+                  className="danger sm"
                   disabled={submit.isPending}
                   onClick={() => {
                     saveCart(lines.filter((x) => x !== l));

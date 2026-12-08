@@ -78,6 +78,7 @@
   "Add image": "افزودن تصویر",
   "Save product": "ذخیره محصول",
   "Category saved": "دسته ذخیره شد",
+  "Slug hint": "اختیاری. حروف کوچک لاتین، عدد و خط تیره (مثل accessories). خالی بگذارید تا خودکار ساخته شود.",
   "Category tree": "درخت دسته بندی",
   "New category": "دسته جدید",
   "Position": "ترتیب",

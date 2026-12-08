@@ -78,6 +78,7 @@
   "Add image": "Add image",
   "Save product": "Save product",
   "Category saved": "Category saved",
+  "Slug hint": "Optional. Lowercase Latin letters, digits and hyphens (e.g. accessories). Leave empty to generate one.",
   "Category tree": "Category tree",
   "New category": "New category",
   "Position": "Position",

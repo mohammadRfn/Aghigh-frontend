@@ -241,11 +241,16 @@ export function Catalog({
           )}
         </header>
         <div className="rail">
-          <Link to="/products" search={{ sort: 'newest' }}>
+          <Link to="/products" search={{ sort: 'newest' }} data-on={!params.category || undefined}>
             {t('All products')}
           </Link>
           {tree.data?.data.map((c) => (
-            <Link key={c.id} to="/products" search={{ category: c.id, sort: 'newest' }}>
+            <Link
+              key={c.id}
+              to="/products"
+              search={{ category: c.id, sort: 'newest' }}
+              data-on={params.category === c.id || undefined}
+            >
               {c.name}
             </Link>
           ))}

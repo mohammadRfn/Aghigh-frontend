@@ -1,0 +1,599 @@
+/* polish.css: spacing scale, button system and layout fixes. Loaded after index.css (see main.tsx). */
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --section-gap: clamp(2rem, 5vw, 3.25rem);
+  --good: oklch(52% 0.11 160);
+  --warn: oklch(68% 0.13 75);
+  --bad: oklch(50% 0.17 28);
+}
+:root[data-theme='dark'] {
+  --good: oklch(76% 0.12 160);
+  --warn: oklch(80% 0.12 80);
+  --bad: oklch(76% 0.13 28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --good: oklch(76% 0.12 160);
+    --warn: oklch(80% 0.12 80);
+    --bad: oklch(76% 0.13 28);
+  }
+}
+
+/* ---------- Page rhythm ---------- */
+main {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+h1 {
+  margin-block: 0 var(--space-6);
+}
+small + h1 {
+  margin-block-start: 0.35rem;
+}
+.section {
+  margin-block: 0;
+}
+.hero + .section {
+  margin-block-start: var(--section-gap);
+}
+.section-head {
+  align-items: flex-end;
+  margin-block-end: var(--space-4);
+}
+.section-head small {
+  display: block;
+  color: var(--muted);
+}
+.section-head h1 {
+  margin-block: 0.25rem 0;
+}
+.site-foot {
+  margin-block-start: var(--section-gap);
+}
+.error,
+.notice,
+.panel[role='status'] {
+  margin-block: 0 var(--space-4);
+}
+.skeleton {
+  margin-block: var(--space-4);
+}
+
+/* ---------- Buttons ---------- */
+button,
+.primary,
+.rail a {
+  white-space: nowrap;
+}
+button.primary:hover,
+a.primary:hover {
+  background: #6f2c1e;
+  color: #fff;
+}
+.hero a.primary:hover {
+  background: #fff;
+  color: #3c2116;
+}
+.danger {
+  color: var(--bad);
+  background: transparent;
+  border-color: color-mix(in oklch, var(--bad) 40%, var(--line));
+}
+.danger:hover {
+  color: var(--bad);
+  border-color: var(--bad);
+  background: color-mix(in oklch, var(--bad) 10%, var(--surface));
+}
+.sm {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
+.panel .primary,
+form .primary {
+  width: 100%;
+}
+
+/* ---------- Header ---------- */
+nav {
+  gap: 0.5rem;
+}
+nav a[aria-current='page'] {
+  color: var(--accent);
+  font-weight: 650;
+}
+.actions .bag {
+  position: relative;
+}
+.bag b {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-start: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+/* ---------- Chips / filter rail ---------- */
+.rail {
+  gap: var(--space-2);
+  margin-block: 0 var(--space-4);
+}
+.rail a,
+.rail button {
+  min-height: 40px;
+  padding: 0.3rem 1rem;
+  font-size: 0.95rem;
+}
+.rail [aria-pressed='true'],
+.rail [data-on] {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 650;
+}
+.rail button .badge {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* ---------- Search / sort toolbar ---------- */
+.toolbar {
+  gap: var(--space-3);
+  margin-block: 0 var(--space-6);
+}
+.toolbar > label:has(> svg) {
+  position: relative;
+  display: block;
+  flex: 1 1 260px;
+}
+.toolbar > label:has(> svg) > svg {
+  position: absolute;
+  inset-inline-start: 0.85rem;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  color: var(--muted);
+  pointer-events: none;
+}
+.toolbar > label:has(> svg) input {
+  width: 100%;
+  padding-inline-start: 2.5rem;
+}
+.toolbar select {
+  min-width: 11rem;
+}
+.filters {
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  align-items: flex-end;
+}
+.filters label {
+  display: grid;
+  gap: 0.3rem;
+  flex: 1 1 11rem;
+  font-size: 0.9rem;
+}
+.filters label input,
+.filters label select {
+  width: 100%;
+}
+.filters .primary {
+  width: auto;
+  margin-inline-start: auto;
+}
+
+/* ---------- Product cards ---------- */
+.grid {
+  gap: var(--space-4);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+}
+.card > a {
+  display: block;
+}
+.card h2 {
+  margin-block: 0.35rem 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  min-height: 3em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.card footer {
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+.card footer b {
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.card footer button {
+  width: 100%;
+}
+.buy {
+  color: var(--accent);
+  font-weight: 600;
+  border-color: color-mix(in oklch, var(--accent) 45%, var(--line));
+}
+.buy:hover {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* ---------- Product detail ---------- */
+.detail,
+.desk {
+  gap: var(--space-6);
+}
+.gallery {
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: transparent;
+}
+.gallery .photo {
+  width: 100%;
+  aspect-ratio: 4/3;
+  max-height: 540px;
+  border-radius: var(--radius);
+}
+.gallery ~ .rail {
+  margin-block: var(--space-3) 0;
+}
+.gallery ~ .rail button {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  padding: 3px;
+  border-radius: 10px;
+}
+.gallery ~ .rail button img {
+  display: block;
+  width: 64px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.gallery ~ .rail button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.panel > :first-child {
+  margin-block-start: 0;
+}
+.panel > :last-child {
+  margin-block-end: 0;
+}
+.panel.sticky {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+.panel.sticky > * {
+  margin: 0;
+}
+.detail h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.5;
+}
+.panel .buy {
+  width: 100%;
+  background: #8a3928;
+  color: #fff;
+  border-color: transparent;
+}
+.panel .buy:hover {
+  background: #6f2c1e;
+}
+aside.panel h3 {
+  font-size: 1.5rem;
+}
+
+/* ---------- Quantity stepper ---------- */
+.rail:has(> output) {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  width: fit-content;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.rail:has(> output) button {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 1.2rem;
+}
+.rail:has(> output) button:hover:not(:disabled) {
+  background: var(--tint);
+}
+.rail:has(> output) output {
+  min-width: 2.75rem;
+  text-align: center;
+  font-weight: 650;
+}
+
+/* ---------- Cart / order lines ---------- */
+.line {
+  gap: var(--space-4);
+  margin: 0 0 var(--space-3);
+}
+.line:last-child {
+  margin-block-end: 0;
+}
+.line > span {
+  flex: 1;
+  min-width: 0;
+}
+.line img,
+.thumb {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.thumb {
+  background: var(--tint);
+}
+.cart-line {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto auto;
+  align-items: center;
+}
+.cart-line h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.cart-line small {
+  display: block;
+}
+.cart-line .rail {
+  margin: 0;
+}
+.order-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8rem 11rem 6.5rem;
+  align-items: center;
+}
+.order-row > b {
+  text-align: end;
+}
+.order-row > .badge {
+  justify-self: start;
+  min-width: 6rem;
+  text-align: center;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge.paid,
+.badge.fulfilled,
+.badge.active {
+  background: color-mix(in oklch, var(--good) 16%, var(--surface));
+  color: color-mix(in oklch, var(--good) 85%, var(--ink));
+}
+.badge.pending,
+.badge.reserved,
+.badge.draft {
+  background: color-mix(in oklch, var(--warn) 20%, var(--surface));
+  color: color-mix(in oklch, var(--warn) 50%, var(--ink));
+}
+.badge.cancelled,
+.badge.expired,
+.badge.archived {
+  background: color-mix(in oklch, var(--line) 70%, var(--surface));
+  color: var(--muted);
+}
+
+/* ---------- Empty state, auth, account ---------- */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: clamp(2rem, 6vw, 3.5rem) var(--space-4);
+  box-shadow: none;
+}
+.empty > * {
+  margin: 0;
+}
+.auth {
+  margin-block: clamp(1rem, 5vw, 3rem);
+}
+.auth .rail {
+  justify-content: space-between;
+  margin-block: var(--space-2) 0;
+}
+.auth .rail a {
+  min-height: auto;
+  padding: 0.25rem 0;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+}
+.auth .rail a:hover {
+  text-decoration: underline;
+}
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+.stack > * {
+  width: 100%;
+}
+
+/* ---------- Admin ---------- */
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 104px;
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+.tile h2 {
+  margin: 0;
+  color: var(--ink);
+}
+.tile:hover {
+  border-color: var(--accent);
+}
+.table-wrap {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.table-wrap table {
+  min-width: 480px;
+}
+th {
+  background: var(--tint);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+td,
+th {
+  padding: 0.85rem 1rem;
+}
+.dense td {
+  padding: 0.3rem 1rem;
+}
+tbody tr:last-child td {
+  border-block-end: 0;
+}
+tbody tr:hover {
+  background: color-mix(in oklch, var(--tint) 40%, transparent);
+}
+.table-wrap td > button {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+}
+.table-wrap td > a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+  .cart-line {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+  }
+  .cart-line img,
+  .cart-line .thumb {
+    width: 56px;
+    height: 56px;
+  }
+  .cart-line > .rail {
+    grid-column: 2;
+  }
+  .cart-line > button {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .order-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .order-row > b {
+    text-align: start;
+  }
+  .order-row > button {
+    grid-column: 1 / -1;
+  }
+  .toolbar select {
+    flex: 1 1 100%;
+  }
+  .filters .primary {
+    width: 100%;
+  }
+}
+/* ---------- Refinements ---------- */
+.site-foot {
+  padding-block-end: 4.5rem; /* keeps the chat launcher clear of the footer */
+}
+th {
+  background: color-mix(in oklch, var(--tint) 55%, var(--surface));
+}
+.panel:not(.auth) > form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
+}
+.panel:not(.auth)
+  > form
+  > :is(label:has(textarea), fieldset, button, .error, [role='alert'], output, p) {
+  grid-column: 1 / -1;
+}
+@media (max-width: 720px) {
+  .panel:not(.auth) > form {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .detail .sticky .buy {
+    position: static; /* the sticky variant covered the quantity stepper */
+  }
+}
+.tree ul {
+  margin-block: 0;
+  list-style: none;
+}
+.tree-row {
+  gap: var(--space-2);
+  padding-block: 0.35rem;
+}
+.zone {
+  padding: 0.1rem 0.5rem;
+  color: var(--muted);
+}
+tbody tr[data-on] {
+  background: var(--tint);
+}
