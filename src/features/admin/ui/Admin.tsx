@@ -20,7 +20,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { z } from 'zod';
 
 import { profile, role, useSession } from '@/features/auth';
-import { categories, flatten, products } from '@/features/catalog';
+import { categories, flatten } from '@/features/catalog';
 import { env } from '@/shared/config/env';
 import { useText } from '@/shared/i18n';
 import { fieldText } from '@/shared/lib/form';
@@ -568,6 +568,14 @@ function ProductForm({ p }: { p: AdminProduct | undefined }) {
     </section>
   );
 }
+function categorySlug(name: string, typed: string) {
+  const clean = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+  return clean(typed) || clean(name) || 'cat-' + Math.random().toString(36).slice(2, 8);
+}
 export function Categories() {
   const t = useText(),
     tree = useTree(),
@@ -581,7 +589,7 @@ export function Categories() {
     mutationFn: (f: FormData) =>
       admin.category(id, {
         name: fieldText(f, 'name'),
-        slug: fieldText(f, 'slug'),
+        slug: categorySlug(fieldText(f, 'name'), fieldText(f, 'slug')),
         position: Number(f.get('position')),
         parent_id: fieldText(f, 'parent') || null,
       }),
@@ -620,7 +628,8 @@ export function Categories() {
           </label>
           <label>
             Slug
-            <input required name="slug" defaultValue={c?.slug} />
+            <input name="slug" defaultValue={c?.slug} placeholder="accessories" />
+            <small>{t('Slug hint')}</small>
           </label>
           <label>
             {t('Position')}
@@ -653,11 +662,15 @@ export function Inventory() {
     [quantity, setQuantity] = useState(0),
     [open, setOpen] = useState(false);
   const q = useDebounce(text);
-  const found = useQuery({
-    queryKey: ['inventory-search', q],
-    queryFn: () => products({ q, sort: 'newest' }, null),
-    enabled: q.length >= 3 && q.length <= 100 && !z.uuid().safeParse(q).success,
+  const term = q.length >= 3 && q.length <= 100 && !z.uuid().safeParse(q).success ? q : '';
+  const list = useInfiniteQuery({
+    queryKey: ['inventory-products', term],
+    initialPageParam: null as string | null,
+    queryFn: ({ pageParam }) => admin.products(term, '', '', pageParam),
+    getNextPageParam: (p) => p.meta.next_cursor,
+    gcTime: 0,
   });
+  const rows = list.data?.pages.flatMap((p) => p.data) ?? [];
   const stock = useQuery({
     queryKey: ['stock', id],
     queryFn: () => admin.stock(id),
@@ -684,20 +697,8 @@ export function Inventory() {
           }}
         />
       </label>
-      <div className="rail">
-        {found.data?.data.map((p) => (
-          <button
-            key={p.id}
-            onClick={() => {
-              setId(p.id);
-            }}
-          >
-            {p.name}
-          </button>
-        ))}
-      </div>
       {stock.isFetching && <Loading />}
-      <ErrorBox error={stock.error || found.error} retry={stock.refetch} />
+      <ErrorBox error={stock.error || list.error} retry={stock.refetch} />
       {stock.data && (
         <div className="panel">
           <small>{id}</small>
@@ -742,6 +743,44 @@ export function Inventory() {
             <button>{t('Update stock')}</button>
           </form>
         </div>
+      )}
+      {list.isPending && <Loading />}
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{t('Name')}</th>
+              <th>SKU</th>
+              <th>{t('Status')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((p) => (
+              <tr key={p.id} data-on={p.id === id || undefined}>
+                <td>
+                  <button
+                    onClick={() => {
+                      setId(p.id);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                  >
+                    {p.name}
+                  </button>
+                </td>
+                <td>{p.sku}</td>
+                <td>
+                  <span className={'badge ' + p.status}>{p.status}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {list.data && !rows.length && <Empty>{t('No matches')}</Empty>}
+      {list.hasNextPage && (
+        <button disabled={list.isFetchingNextPage} onClick={() => void list.fetchNextPage()}>
+          {t('Load more')}
+        </button>
       )}
       <Modal open={open} onOpen={setOpen} title={t('Confirm stock adjustment')}>
         <p>
