@@ -58,7 +58,7 @@ export function AdminHome() {
             ['/admin/users', t('Users')],
           ] as const
         ).map(([to, name]) => (
-          <Link className="panel" key={to} to={to}>
+          <Link className="panel tile" key={to} to={to}>
             <h2>{name}</h2>↗
           </Link>
         ))}
@@ -128,7 +128,7 @@ export function AdminList({ users = false }: { users?: boolean }) {
   return (
     <section>
       <h1>{users ? t('Users') : t('Products')}</h1>
-      <div className="toolbar">
+      <div className="toolbar filters">
         <label>
           {t('Search')}
           <input
@@ -171,7 +171,9 @@ export function AdminList({ users = false }: { users?: boolean }) {
                 ))}
               </select>
             </label>
-            <Link to="/admin/products/new">{t('Create product')}</Link>
+            <Link className="primary" to="/admin/products/new">
+              {t('Create product')}
+            </Link>
           </>
         )}
         <button
@@ -246,7 +248,9 @@ export function AdminList({ users = false }: { users?: boolean }) {
                   )}
                 </td>
                 {extra && <td>{r.code}</td>}
-                <td>{r.status}</td>
+                <td>
+                  <span className={'badge ' + r.status}>{r.status}</span>
+                </td>
               </tr>
             ))}
           </tbody>
