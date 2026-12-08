@@ -594,3 +594,6 @@ th {
   padding: 0.1rem 0.5rem;
   color: var(--muted);
 }
+tbody tr[data-on] {
+  background: var(--tint);
+}
