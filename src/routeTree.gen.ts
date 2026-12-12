@@ -16,6 +16,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckEmailRouteImport } from './routes/check-email'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LobbyRouteImport } from './routes/lobby'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -67,6 +68,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LobbyRoute = LobbyRouteImport.update({
+  id: '/lobby',
+  path: '/lobby',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/check-email': typeof CheckEmailRoute
   '/checkout': typeof CheckoutRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/lobby': typeof LobbyRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/check-email': typeof CheckEmailRoute
   '/checkout': typeof CheckoutRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/lobby': typeof LobbyRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -216,6 +224,7 @@ export interface FileRoutesById {
   '/check-email': typeof CheckEmailRoute
   '/checkout': typeof CheckoutRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/lobby': typeof LobbyRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -244,6 +253,7 @@ export interface FileRouteTypes {
     | '/check-email'
     | '/checkout'
     | '/forgot-password'
+    | '/lobby'
     | '/login'
     | '/register'
     | '/reset-password'
@@ -270,6 +280,7 @@ export interface FileRouteTypes {
     | '/check-email'
     | '/checkout'
     | '/forgot-password'
+    | '/lobby'
     | '/login'
     | '/register'
     | '/reset-password'
@@ -296,6 +307,7 @@ export interface FileRouteTypes {
     | '/check-email'
     | '/checkout'
     | '/forgot-password'
+    | '/lobby'
     | '/login'
     | '/register'
     | '/reset-password'
@@ -323,6 +335,7 @@ export interface RootRouteChildren {
   CheckEmailRoute: typeof CheckEmailRoute
   CheckoutRoute: typeof CheckoutRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LobbyRoute: typeof LobbyRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -391,6 +404,13 @@ declare module '@tanstack/react-router' {
       path: '/forgot-password'
       fullPath: '/forgot-password'
       preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lobby': {
+      id: '/lobby'
+      path: '/lobby'
+      fullPath: '/lobby'
+      preLoaderRoute: typeof LobbyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -523,6 +543,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckEmailRoute: CheckEmailRoute,
   CheckoutRoute: CheckoutRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  LobbyRoute: LobbyRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,

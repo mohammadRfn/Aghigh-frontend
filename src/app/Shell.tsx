@@ -78,6 +78,7 @@ export function Shell() {
             <Link to="/products" search={{ sort: 'newest' }}>
               {t('Catalog')}
             </Link>
+            <Link to="/lobby">{t('Lobby')}</Link>
             {user && <Link to="/orders">{t('Orders')}</Link>}
             {user?.role === 'admin' && <Link to="/admin">{t('Administration')}</Link>}
             {user?.role === 'support_agent' && <Link to="/support">{t('Support desk')}</Link>}

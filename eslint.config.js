@@ -16,7 +16,7 @@ export default tseslint.config(
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
     },
   },
-  ...['auth', 'catalog', 'cart', 'orders', 'chat', 'support', 'admin', 'account'].map(
+  ...['auth', 'catalog', 'cart', 'orders', 'chat', 'support', 'admin', 'account', 'lobby'].map(
     (feature) => ({
       files: [`src/features/${feature}/**/*.{ts,tsx}`],
       rules: {
