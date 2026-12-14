@@ -39,6 +39,9 @@ function Row({ ticket, staff }: { ticket: Ticket; staff: boolean }) {
     </Link>
   );
 }
+/** The unassigned queue only ever holds open and pending tickets, so other status chips would always be empty there. */
+const queueStatuses: Status[] = ['open', 'pending'];
+
 /** Ticket list with scope tabs, status chips, filters and search; staff scopes also show the desk counters. */
 export function Board({ scopes, initial }: { scopes: Scope[]; initial: Scope }) {
   const t = useText(),
@@ -138,18 +141,20 @@ export function Board({ scopes, initial }: { scopes: Scope[]; initial: Scope }) 
         >
           {t('All')}
         </button>
-        {statuses.options.map((s: Status) => (
-          <button
-            key={s}
-            aria-pressed={status === s}
-            onClick={() => {
-              setStatus(s);
-            }}
-          >
-            {labels.statusStaff[s]}
-            {counts ? <b className="tk-count-badge">{counts[s]}</b> : null}
-          </button>
-        ))}
+        {statuses.options
+          .filter((s: Status) => scope !== 'queue' || queueStatuses.includes(s))
+          .map((s: Status) => (
+            <button
+              key={s}
+              aria-pressed={status === s}
+              onClick={() => {
+                setStatus(s);
+              }}
+            >
+              {labels.statusStaff[s]}
+              {counts && scope !== 'queue' ? <b className="tk-count-badge">{counts[s]}</b> : null}
+            </button>
+          ))}
       </div>
       <div className="tk-filters">
         <input
