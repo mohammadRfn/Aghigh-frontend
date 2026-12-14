@@ -1,4 +1,4 @@
-import { Console } from '@/features/chat';
+import { Desk } from '@/features/tickets';
 export function Support() {
-  return <Console agent />;
+  return <Desk />;
 }

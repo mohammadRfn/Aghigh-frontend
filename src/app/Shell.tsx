@@ -80,6 +80,7 @@ export function Shell() {
             </Link>
             <Link to="/lobby">{t('Lobby')}</Link>
             {user && <Link to="/orders">{t('Orders')}</Link>}
+            {user && user.role !== 'support_agent' && <Link to="/tickets">{t('Tickets')}</Link>}
             {user?.role === 'admin' && <Link to="/admin">{t('Administration')}</Link>}
             {user?.role === 'support_agent' && <Link to="/support">{t('Support desk')}</Link>}
           </nav>
