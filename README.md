@@ -1,6 +1,6 @@
 # Aghigh Web | عقیق
 
-Persian-first web storefront and staff console for the Laravel Aghigh API. React 19, TypeScript 6, Vite, file-based TanStack Router, Query, Zustand, Reverb and Zod. All prices supplied by the catalog are integer minor units.
+Persian-first web storefront and staff console for the Laravel [Aghigh API](https://github.com/mohammadRfn/Aghigh) ([project overview](https://github.com/mohammadRfn/Aghigh/blob/main/docs/overview.md)). React 19, TypeScript 6, Vite, file-based TanStack Router, Query, Zustand, Reverb and Zod. All prices supplied by the catalog are integer minor units.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ docker compose --env-file .env.docker exec app php artisan identity:make-staff a
 ```mermaid
 flowchart TD
   Browser["Browser"] --> Routes["File routes and role guards"]
-  Routes --> Features["Catalog, checkout, chat and staff screens"]
+  Routes --> Features["Catalog, checkout, chat, lobby, tickets and staff screens"]
   Features --> Query["TanStack Query"]
   Features --> Local["Zustand and per-user cart storage"]
   Query --> Client["Fetch, request IDs and Zod schemas"]
@@ -43,6 +43,8 @@ flowchart TD
 | src/features/catalog and cart | Catalog search, product gallery, per-user cart and price review |
 | src/features/orders | Cart fingerprint, idempotency, order history, cancellation and polling |
 | src/features/chat and support | Conversation REST clients, sequence reconciliation, WebSocket notifications and agent desk |
+| src/features/lobby | Public lobby room and live server-status panel (`/lobby`, `/status/live`) |
+| src/features/tickets | Support tickets: list, detail, creation and the staff view (`/tickets`, `/tickets/summary`, `/tickets/staff-members`) |
 | src/features/admin | Product editing, image metadata, category hierarchy, stock and user roles |
 | src/shared | Typed environment, network boundary, bilingual dictionaries, formatting and UI |
 | src/test and e2e | Vitest, MSW, fast-check and Playwright |
@@ -87,7 +89,7 @@ The development component gallery is at /dev/ui. Persian uses Vazirmatn, RTL and
 
 ## Backend compatibility
 
-Reviewed backend main at 2dd7619 and the frontend-readiness branch at 1f60b59. The latter defines the admin product/user collections used by this client. On main, a missing collection shows the server error and an explicit UUID lookup. The contracts remain the source of truth for data displayed in the app.
+Reviewed backend main at 2dd7619 and the frontend-readiness branch at 1f60b59 (that branch has since been merged into backend main as PR #56). The latter defines the admin product/user collections used by this client. On main, a missing collection shows the server error and an explicit UUID lookup. The contracts remain the source of truth for data displayed in the app.
 
 1. Signed verification links may redirect to /verify-email?status=success or invalid. With redirect disabled, the SPA accepts a signed verification URL on the configured API origin.
 2. The backend exposes no admin order collection. Customer order history remains scoped to the caller.
@@ -105,7 +107,9 @@ Checkout does not collect addresses, payment cards or discount codes. Payment is
 
 The existing skeleton and route paths were retained. package.json and the lockfile pin resolved dependencies and add Radix surfaces, compiler integration, import sorting, axe and pre-commit tooling. vite.config.ts adds bootstrap preloads, compiler support and dev-worker exclusion. The ESLint configuration enables strict type-aware rules, sorted imports and feature boundaries. The environment schema adds dev mock mode and checks API-origin consistency. Playwright, deployment files and CI were added alongside the existing scripts.
 
-## Release verification
+## Release verification (initial delivery)
+
+These figures describe the initial delivery. The lobby and ticketing features were added afterwards and this section was not updated for them.
 
 The four package gates passed on Node 24. Vitest passed 30 cases. Playwright passed five browser scenarios against controlled responses. Four live-backend workflows were skipped because this environment had no running API, Mailpit or staff credentials. Container startup was not exercised.
 
